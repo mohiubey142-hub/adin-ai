@@ -58,7 +58,6 @@ export const SEO_PAGES: Record<string, SEOConfig> = {
   // BLOG
   // ══════════════════════════════════════════════
   blog: {
-    // ✅ UPDATED: Added Cover Letter in title and description
     title: 'Career Tips, CV & Cover Letter Advice | Adin AI Blog',
     description:
       'Read the latest career tips, CV writing advice, cover letter guides, and AI insights to help you land your dream job in Pakistan.',
@@ -305,12 +304,12 @@ export const SEO_PAGES: Record<string, SEOConfig> = {
   },
 
   // ══════════════════════════════════════════════
-  // FOUNDER
+  // FOUNDER (UPDATED: Vision + Skill Verified)
   // ══════════════════════════════════════════════
   founder: {
     title: 'About Adin AI & Its Founder — Kian Mercer',
     description:
-      'Learn what Adin AI is, why it was built and who is behind it. Meet Kian Mercer, founder of Adin AI, an AI-powered platform for CVs and cover letters.',
+      'Meet Kian Mercer, founder of Adin AI, an AI-powered career platform. Learn about our vision: from CV to career, with Skill Verified (coming soon).',
     keywords: [
       'about adin ai',
       'adin ai founder',
@@ -318,6 +317,9 @@ export const SEO_PAGES: Record<string, SEOConfig> = {
       'adin ai team',
       'career ai founder',
       'free resume builder founder',
+      'adin ai vision',
+      'skill verified adin ai',
+      'from cv to career',
     ].join(', '),
     canonicalUrl: canonicalFor('/founder'),
     ...DEFAULTS,
