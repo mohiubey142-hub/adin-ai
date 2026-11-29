@@ -1,27 +1,18 @@
 // src/pages/Features.tsx — public Features page
-// ✅ Text-first, SEO-optimized, SaaS-level clean design
-// ✅ Video-ready structure — add `videoSrc` to any group and layout switches automatically
-// ✅ "Smart CV autofill" as its own group (USP — was hidden in Templates before)
-// ✅ FIX: Use Lucide's CheckCircle directly (no custom component — prevents TDZ error)
-
 import { useState } from "react";
 import {
   ArrowLeft, ArrowRight, Sparkles, FileText, Mail, Eye, MousePointerClick, Repeat, ListOrdered,
   LayoutList, SlidersHorizontal, Type, Download, FileImage, ShieldCheck, FolderOpen, CloudUpload,
   Pin, BookOpen, Layers, Wand2, Briefcase, FolderKanban, Award, Lightbulb, UserCheck, Heart, Users,
-  PenLine, Image as ImageIcon, CheckCircle, Zap, BadgeCheck, Video, Bot,
+  PenLine, Image as ImageIcon, CheckCircle, Zap, BadgeCheck, Video, Bot, GraduationCap, TrendingUp,
 } from "lucide-react";
 import { SEOHead } from "../components/SEO/SEOHead";
 import { getSEOConfig } from "../utils/seoPages";
 import { cameFromApp, markLandingIntent } from "../utils/inAppNav";
-// 🔮 FUTURE: uncomment when videos are ready
-// import { DemoVideo } from "../components/features-demo/DemoVideo";
 
 interface FeaturesProps {
   onBack?: () => void;
-  /** Same as the landing page "Build My CV" button: opens the CV templates in the app. */
   onBuildCV?: () => void;
-  /** Same as the landing page "Write Cover Letter" button: opens the cover letter templates in the app. */
   onWriteCoverLetter?: () => void;
 }
 
@@ -33,7 +24,6 @@ type Group = {
   title: string;
   intro: string;
   items: Item[];
-  // 🔮 FUTURE-PROOF video fields (all optional)
   videoSrc?: string;
   videoWebmSrc?: string;
   videoPoster?: string;
@@ -44,12 +34,12 @@ type Group = {
 const ICON = 18;
 
 const GROUPS: Group[] = [
-  // ─── 1. AI WRITING HELP ───
+  // ─── 1. AI WRITING HELP (Updated with Level-Aware Suggestions) ───
   {
     id: 'ai',
     eyebrow: 'AI writing help',
     title: 'Let AI do the hard part of writing',
-    intro: 'Stuck on what to write? Get suggestions for each section, then edit them until they sound like you.',
+    intro: 'Stuck on what to write? Get suggestions for each section, tailored to your experience level — then edit them until they sound like you.',
     items: [
       { icon: <Wand2 size={ICON} />, title: 'Summary suggestions', text: 'A professional summary drafted from your details.' },
       { icon: <Briefcase size={ICON} />, title: 'Experience bullets', text: 'Turn your job duties into clear, achievement-focused points.' },
@@ -57,6 +47,9 @@ const GROUPS: Group[] = [
       { icon: <Sparkles size={ICON} />, title: 'Skills suggestions', text: 'Relevant skills for your role, ready to add in one click.' },
       { icon: <Award size={ICON} />, title: 'Achievement bullets', text: 'Polish your wins into strong, readable bullet points.' },
       { icon: <Mail size={ICON} />, title: 'Cover letter drafts', text: 'A tailored, editable draft in seconds, written for the job you are applying to.' },
+      // ✅ NAYA: Level-Aware Suggestions
+      { icon: <GraduationCap size={ICON} />, title: 'Fresher-friendly suggestions', text: 'If you have no experience, AI focuses on education, projects, and skills instead of forcing fake work history.' },
+      { icon: <TrendingUp size={ICON} />, title: 'Level-aware tone', text: 'Suggestions adapt to Junior, Mid-level, or Senior roles — so the language matches your actual experience.' },
     ],
   },
 
@@ -67,35 +60,19 @@ const GROUPS: Group[] = [
     title: 'Your CV becomes your cover letter — in seconds',
     intro: 'Stop retyping the same details. Pick a saved CV and Adin AI fills in your cover letter sections automatically. Review the result, then generate a professional letter with one click.',
     items: [
-      {
-        icon: <UserCheck size={ICON} />,
-        title: 'One-click CV import',
-        text: 'Select any saved CV and your name, contact info, experience, education, and skills fill in instantly.',
-      },
-      {
-        icon: <Eye size={ICON} />,
-        title: 'Review before generating',
-        text: 'Check every section before you proceed — nothing is generated until you approve.',
-      },
-      {
-        icon: <Zap size={ICON} />,
-        title: 'AI writes the letter',
-        text: 'One click and Adin AI drafts a tailored, professional cover letter using your CV details.',
-      },
-      {
-        icon: <PenLine size={ICON} />,
-        title: 'Edit anything',
-        text: 'Fine-tune the tone, reorder paragraphs, or adjust details — the letter is yours.',
-      },
+      { icon: <UserCheck size={ICON} />, title: 'One-click CV import', text: 'Select any saved CV and your name, contact info, experience, education, and skills fill in instantly.' },
+      { icon: <Eye size={ICON} />, title: 'Review before generating', text: 'Check every section before you proceed — nothing is generated until you approve.' },
+      { icon: <Zap size={ICON} />, title: 'AI writes the letter', text: 'One click and Adin AI drafts a tailored, professional cover letter using your CV details.' },
+      { icon: <PenLine size={ICON} />, title: 'Edit anything', text: 'Fine-tune the tone, reorder paragraphs, or adjust details — the letter is yours.' },
     ],
   },
 
-  // ─── 3. THE EDITOR ───
+  // ─── 3. THE EDITOR (Updated with Formatting Support) ───
   {
     id: 'editor',
     eyebrow: 'The editor',
     title: 'Edit with the result in front of you',
-    intro: 'Your CV updates as you type, so you always see exactly what the final page will look like.',
+    intro: 'Your CV updates as you type, so you always see exactly what the final page will look like. Full control over formatting and structure.',
     items: [
       { icon: <Eye size={ICON} />, title: 'Live preview', text: 'See every change instantly while you edit.' },
       { icon: <MousePointerClick size={ICON} />, title: 'Click to edit', text: 'Click any section in the preview and its editor opens right away.' },
@@ -103,7 +80,8 @@ const GROUPS: Group[] = [
       { icon: <ListOrdered size={ICON} />, title: 'Your section order', text: 'Move sections up or down. The order carries over to your PDF.' },
       { icon: <Layers size={ICON} />, title: 'Custom sections', text: 'Add your own section, like Volunteering or Publications, with your own title.' },
       { icon: <SlidersHorizontal size={ICON} />, title: 'Custom fields', text: 'Add extra details such as a portfolio link or date of birth where you need them.' },
-      { icon: <Type size={ICON} />, title: 'Text formatting', text: 'Show descriptions as bullets, numbered lists or paragraphs, left-aligned or justified.' },
+      // ✅ UPDATED: Formatting Support (Bullets, Paragraphs, etc.)
+      { icon: <Type size={ICON} />, title: 'Bullets, paragraphs & numbered lists', text: 'Choose how your descriptions look: bullet points, numbered lists, or plain paragraphs. Left-aligned or justified.' },
       { icon: <Heart size={ICON} />, title: 'Interests & references', text: 'Add hobbies as tags and keep your references ready.' },
       { icon: <ImageIcon size={ICON} />, title: 'Profile photo', text: 'Add a photo on the templates that support one.' },
     ],
@@ -141,7 +119,7 @@ const GROUPS: Group[] = [
   },
 ];
 
-// ─── COMING NEXT (in development — NOT live yet). Keep it high-level: what & why, not how. ───
+// ─── COMING NEXT (in development — NOT live yet) ───
 const COMING_NEXT: { eyebrow: string; title: string; intro: string; items: Item[] } = {
   eyebrow: 'Coming next',
   title: 'Adin Verified Skills',
@@ -206,8 +184,6 @@ export default function Features({ onBack, onBuildCV, onWriteCoverLetter }: Feat
     else window.history.back();
   };
 
-  // ✅ CTA buttons behave like the landing page: normal click uses the app handler (SPA),
-  // ctrl/cmd/middle-click or no handler -> the real href still works.
   const cta = (handler?: () => void) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!handler || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -231,7 +207,6 @@ export default function Features({ onBack, onBuildCV, onWriteCoverLetter }: Feat
       >
         {/* HEADER */}
         <header className={`sticky top-0 z-50 min-h-[64px] -mb-[64px] border-b transition-all duration-300 ${scrolled ? 'bg-white/90 backdrop-blur-xl border-slate-200 shadow-sm' : 'bg-transparent border-transparent'}`}>
-          {/* Workspace/AppTopBar jaisa layout: [left] [center: title + subtitle] [right: buttons] */}
           <div className="min-h-[64px] grid grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 sm:px-5 py-2">
             <div className="flex justify-start">
               {showBack ? (
@@ -377,9 +352,6 @@ export default function Features({ onBack, onBuildCV, onWriteCoverLetter }: Feat
                   {hasVideo && (
                     <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
                       <div className={videoOnLeft ? 'lg:order-1' : 'lg:order-2'}>
-                        {/* 🔮 FUTURE: uncomment when DemoVideo is imported
-                        <DemoVideo src={g.videoSrc!} webmSrc={g.videoWebmSrc} poster={g.videoPoster} alt={g.videoAlt || g.title} aspectRatio="video" />
-                        */}
                         <div className="aspect-video rounded-2xl border border-slate-200 bg-slate-100 flex items-center justify-center text-slate-400 text-sm">
                           Video coming soon
                         </div>
@@ -404,7 +376,7 @@ export default function Features({ onBack, onBuildCV, onWriteCoverLetter }: Feat
             );
           })}
 
-          {/* COMING NEXT — Adin Verified Skills (in development) */}
+          {/* COMING NEXT — Adin Verified Skills */}
           <section id="coming-next" className="px-4 sm:px-6 py-14 sm:py-20 border-t border-slate-100 scroll-mt-16 bg-gradient-to-b from-white to-purple-50/60">
             <div className="max-w-6xl mx-auto">
               <div className="max-w-3xl mb-10 lg:mb-12">
