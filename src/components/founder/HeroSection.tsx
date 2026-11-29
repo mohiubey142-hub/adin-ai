@@ -2,11 +2,10 @@
 import { useState, useEffect } from "react";
 import { MapPin, Calendar, X, ZoomIn } from "lucide-react";
 
-// Founder's public accounts (same links as AboutLinksSection + sameAs in utils/seo.ts)
 const SOCIAL_LINKS = [
   {
     label: "X",
-    href: "https://x.com/itxkian", // ✅ UPDATED: New X link
+    href: "https://x.com/itxkian",
     ariaLabel: "Follow Kian Mercer on X (Twitter)",
     icon: (
       <svg viewBox="0 0 24 24" width="15" height="15" fill="#000000" aria-hidden="true">
@@ -39,7 +38,6 @@ const SOCIAL_LINKS = [
 export default function HeroSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // ✅ ESC key handler
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isModalOpen) {
@@ -50,7 +48,6 @@ export default function HeroSection() {
     return () => window.removeEventListener("keydown", handleEsc);
   }, [isModalOpen]);
 
-  // ✅ Body scroll lock when modal is open
   useEffect(() => {
     if (isModalOpen) {
       document.body.style.overflow = "hidden";
@@ -65,7 +62,6 @@ export default function HeroSection() {
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
-  // ✅ Handle outside click (click on backdrop)
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
       closeModal();
@@ -75,13 +71,11 @@ export default function HeroSection() {
   return (
     <>
       <section className="relative overflow-hidden pt-28 pb-12 sm:pt-32 sm:pb-16 px-4 sm:px-6 bg-gradient-to-b from-slate-50 via-slate-50 to-white">
-        {/* Background Glow */}
         <div className="absolute top-[-30%] left-[-20%] w-[600px] h-[600px] bg-purple-300/25 rounded-full blur-[130px]" />
         <div className="absolute bottom-[-30%] right-[-20%] w-[550px] h-[550px] bg-blue-200/20 rounded-full blur-[140px]" />
 
         <div className="max-w-5xl mx-auto relative z-10">
           <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-            {/* ✅ Profile Photo - Clickable with Zoom Indicator */}
             <div className="flex-shrink-0">
               <div
                 className="relative w-36 h-36 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br from-purple-600 to-purple-500 p-1 shadow-xl shadow-purple-600/20 cursor-pointer group transition-transform duration-300 hover:scale-[1.02]"
@@ -95,14 +89,12 @@ export default function HeroSection() {
                     loading="lazy"
                   />
                 </div>
-                {/* ✅ Zoom indicator overlay - appears on hover */}
                 <div className="absolute inset-0 rounded-full bg-slate-900/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                   <div className="bg-white/25 backdrop-blur-sm rounded-full p-2 sm:p-3">
                     <ZoomIn className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                   </div>
                 </div>
               </div>
-              {/* ✅ Subtle hint text */}
               <p
                 className="text-[11px] text-slate-500 text-center mt-2 sm:mt-3 cursor-pointer hover:text-purple-600 transition-colors"
                 onClick={openModal}
@@ -111,7 +103,6 @@ export default function HeroSection() {
               </p>
             </div>
 
-            {/* Info */}
             <div className="flex-1 text-center md:text-left">
               <span className="inline-flex items-center text-[11px] font-semibold tracking-[0.2em] uppercase text-purple-600 mb-2">
                 About Adin AI &amp; Its Founder
@@ -131,7 +122,6 @@ export default function HeroSection() {
                 for students and job seekers.
               </p>
 
-              {/* Premium Badges */}
               <div className="flex flex-wrap gap-2.5 mt-5 justify-center md:justify-start">
                 <span className="px-3.5 py-1.5 rounded-full bg-purple-50 border border-purple-100 text-purple-700 text-xs font-semibold">
                   17 Years Old
@@ -144,7 +134,6 @@ export default function HeroSection() {
                 </span>
               </div>
 
-              {/* Location & Age */}
               <div className="flex flex-wrap gap-4 mt-5 text-xs text-slate-500 justify-center md:justify-start">
                 <span className="flex items-center gap-1.5">
                   <MapPin size={14} className="text-purple-600" />
@@ -156,7 +145,6 @@ export default function HeroSection() {
                 </span>
               </div>
 
-              {/* Social links */}
               <div className="flex flex-wrap items-center gap-2.5 mt-5 justify-center md:justify-start">
                 <span className="text-xs font-medium text-slate-500">Follow Kian:</span>
                 {SOCIAL_LINKS.map((l) => (
@@ -178,13 +166,11 @@ export default function HeroSection() {
         </div>
       </section>
 
-      {/* ✅ FULL-SCREEN IMAGE MODAL */}
       {isModalOpen && (
         <div
           className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/90 backdrop-blur-md p-4 sm:p-8"
           onClick={handleBackdropClick}
         >
-          {/* ✅ Close Button */}
           <button
             onClick={closeModal}
             className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 p-2 sm:p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 text-white hover:scale-110"
@@ -193,7 +179,6 @@ export default function HeroSection() {
             <X className="w-6 h-6 sm:w-8 sm:h-8" />
           </button>
 
-          {/* ✅ Image Container - with zoom/scroll support */}
           <div className="relative max-w-5xl max-h-[90vh] w-full h-full flex items-center justify-center">
             <img
               src="/kian-mercer-profile.png"
@@ -203,7 +188,6 @@ export default function HeroSection() {
             />
           </div>
 
-          {/* ✅ Hint text for mobile */}
           <p className="absolute bottom-6 left-1/2 -translate-x-1/2 text-xs text-slate-300 sm:text-sm">
             Pinch to zoom • Click outside or press ESC to close
           </p>

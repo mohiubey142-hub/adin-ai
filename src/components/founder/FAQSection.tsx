@@ -24,7 +24,6 @@ export default function FAQSection() {
     },
     {
       question: "Is Adin AI really free?",
-      // ✅ UPDATED: Changed to "completely free to use right now" for consistency
       answer: "Yes, Adin AI is completely free to use right now, with no hidden charges. We may introduce optional paid features in the future. If we do, we will announce them in advance and you will not be charged without your clear consent."
     },
     {

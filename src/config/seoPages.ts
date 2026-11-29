@@ -230,8 +230,7 @@ export const SEO_PAGES: Record<string, SEOConfig> = {
   },
 
   // ══════════════════════════════════════════════
-  // CV BUILDER (editor — NOT indexed: new visitors/Googlebot see the onboarding screen here;
-  // the indexable page for this topic is /free-cv-builder)
+  // CV BUILDER (editor — NOT indexed)
   // ══════════════════════════════════════════════
   'cv-builder': {
     title: 'Free AI CV Builder — Create a Professional CV in Minutes',
@@ -254,7 +253,7 @@ export const SEO_PAGES: Record<string, SEOConfig> = {
   },
 
   // ══════════════════════════════════════════════
-  // COVER LETTER (editor — NOT indexed; the indexable page is /free-cover-letter-generator)
+  // COVER LETTER (editor — NOT indexed)
   // ══════════════════════════════════════════════
   'cover-letter': {
     title: 'Free AI Cover Letter Generator',
@@ -272,7 +271,7 @@ export const SEO_PAGES: Record<string, SEOConfig> = {
   },
 
   // ══════════════════════════════════════════════
-  // MY DOCUMENTS (private user page — NOT indexed; also sent as X-Robots-Tag header via vercel.json)
+  // MY DOCUMENTS (private user page — NOT indexed)
   // ══════════════════════════════════════════════
   'my-documents': {
     title: 'My Documents',
@@ -304,12 +303,12 @@ export const SEO_PAGES: Record<string, SEOConfig> = {
   },
 
   // ══════════════════════════════════════════════
-  // FOUNDER (UPDATED: Vision + Skill Verified)
+  // FOUNDER (UPDATED: Vision + Skill Verified + 17-year-old)
   // ══════════════════════════════════════════════
   founder: {
     title: 'About Adin AI & Its Founder — Kian Mercer',
     description:
-      'Meet Kian Mercer, founder of Adin AI, an AI-powered career platform. Learn about our vision: from CV to career, with Skill Verified (coming soon).',
+      'Meet Kian Mercer, a 17-year-old founder of Adin AI, an AI-powered career platform. Learn about our vision: from CV to career, with Skill Verified (coming soon).',
     keywords: [
       'about adin ai',
       'adin ai founder',
@@ -339,7 +338,7 @@ export const SEO_PAGES: Record<string, SEOConfig> = {
     noFollow: true,
   },
   // ══════════════════════════════════════════════
-  // LOGIN / SIGN UP (public, indexable — people search "adin ai login" / "adin ai sign up")
+  // LOGIN / SIGN UP
   // ══════════════════════════════════════════════
   login: {
     title: 'Log in to Adin AI — Free CV Builder & Cover Letter Generator',
