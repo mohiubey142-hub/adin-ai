@@ -7,6 +7,7 @@
 // ✅ FIX 5: Landing page shows on `/`
 // ✅ FIX 6: Manual logout guard — 429/network SIGNED_OUT is IGNORED
 // ✅ FIX 7: Document sync v2 (versioned saves, pull on open/focus, conflict banner)
+// ✅ FIX 8: Logged-out visitor opening site link (`/`) always lands on Landing page (not Onboarding/Auth)
 
 import { useState, useEffect, useRef, lazy, Suspense, useMemo, useCallback } from "react";
 import ReactMarkdown from "react-markdown";
@@ -534,13 +535,10 @@ function AppInner() {
     const isRootPath = currentPath === '/' || currentPath === '/workspace';
     if (!isRootPath) return false;
     if (getDeepLinkRoute()) return false;
-    const hasSeenLanding = safeGetItem('adin-has-seen-landing');
     const guestSession = safeGetItem('adin-guest-session');
     const onboardingCompleted = safeGetItem('adin-onboarding-completed');
-    const userName = safeGetItem('adin_user_name');
-    if (onboardingCompleted === 'true' || guestSession || userName) return false;
-    if (sessionGet(FORCE_LANDING_KEY) === 'true') return true;
-    if (hasSeenLanding) return false;
+    if (onboardingCompleted === 'true' || guestSession) return false;
+    // Logged-out visitor on `/` ALWAYS sees Landing (no direct jump to Onboarding/Auth)
     return true;
   });
 
