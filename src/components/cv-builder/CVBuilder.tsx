@@ -1304,7 +1304,10 @@ const CVBuilder: React.FC<CVBuilderProps> = ({
         usableCertifications,
         usableLanguages,
         usableAchievements,
-        skills, template, profilePhoto
+        skills, template, profilePhoto,
+        // ✅ FIX: custom sections / interests / references / section layout must reach the PDF + TXT
+        //         exactly like the preview (without this the 14th param stayed undefined)
+        extras
     );
     const {
         downloadPDF, downloadClassicPDF, downloadMinimalPDF, downloadModernPDF,
